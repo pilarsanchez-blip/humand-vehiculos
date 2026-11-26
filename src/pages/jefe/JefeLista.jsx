@@ -36,7 +36,8 @@ export function JefeLista() {
   <PageHeader
   title="Solicitudes de vehículo"
   subtitle={`${pendientes.length} pendiente${pendientes.length !== 1 ? 's' : ''} de aprobación`}
-  action={<Btn onClick={() => navigate('/mis-solicitudes')}>Mis solicitudes</Btn>}
+  back="Inicio"
+  onBack={() => navigate('/jefe/home')}
 />
       <div className={styles.content}>
         {loading && <Spinner />}

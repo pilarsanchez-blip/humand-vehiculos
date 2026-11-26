@@ -34,7 +34,12 @@ export function MisSolicitudes() {
 
   return (
     <div className={styles.page}>
-      <PageHeader title="Mis solicitudes" subtitle={usuario.nombre} />
+      <PageHeader
+        title="Mis solicitudes"
+        subtitle={usuario.nombre}
+        back={usuario.rol === 'jefe' ? 'Inicio' : undefined}
+        onBack={usuario.rol === 'jefe' ? () => navigate('/jefe/home') : undefined}
+      />
       <div className={styles.content}>
 
         <Btn variant="primary" full onClick={() => navigate(`/solicitud${window.location.search}`)}>

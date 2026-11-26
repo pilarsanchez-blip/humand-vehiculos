@@ -41,7 +41,7 @@ export function JefeDetalle() {
         },
         body: JSON.stringify({ evento: tipo === 'aprobar' ? 'APROBADO' : 'RECHAZADO', ticketId: id }),
       }).catch(() => {})
-      navigate('/jefe')
+      navigate('/jefe/solicitudes')
     } catch (e) {
       setError('Error al procesar. Intentá de nuevo.')
     } finally {
@@ -59,7 +59,7 @@ export function JefeDetalle() {
     <div className={styles.page}>
       <PageHeader
         back="Solicitudes"
-        onBack={() => navigate('/jefe')}
+        onBack={() => navigate('/jefe/solicitudes')}
         title={ticket.id}
         subtitle={`${ticket.colaborador_nombre} · ${timeAgo(ticket.ts_solicitud)}`}
       />

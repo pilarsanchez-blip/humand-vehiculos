@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { getSession, clearSession } from '../lib/humandAuth'
 import styles from './UI.module.css'
 
 
@@ -96,16 +99,80 @@ export function Spinner() {
   return <div className={styles.spinner} />
 }
 
+function HamburgerMenu() {
+  const session  = getSession()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+  if (!session) return null
+
+  const esAdmin = session.esAdmin && !window.location.pathname.startsWith('/admin')
+
+  return (
+    <div style={{ position: 'relative' }}>
+      <button
+        onClick={() => setOpen(o => !o)}
+        style={{
+          width: 36, height: 36, background: 'rgba(255,255,255,0.15)',
+          border: '1.5px solid rgba(255,255,255,0.3)', borderRadius: 8,
+          cursor: 'pointer', display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center', gap: 4, flexShrink: 0,
+        }}
+        aria-label="Menú"
+      >
+        <span style={{ display: 'block', width: 16, height: 2, background: 'white', borderRadius: 2 }} />
+        <span style={{ display: 'block', width: 16, height: 2, background: 'white', borderRadius: 2 }} />
+        <span style={{ display: 'block', width: 16, height: 2, background: 'white', borderRadius: 2 }} />
+      </button>
+
+      {open && (
+        <>
+          <div onClick={() => setOpen(false)} style={{ position: 'fixed', inset: 0, zIndex: 100 }} />
+          <div style={{
+            position: 'absolute', top: 44, right: 0, zIndex: 101,
+            background: 'white', border: '1.5px solid #e0e0e8',
+            borderRadius: 12, boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
+            overflow: 'hidden', minWidth: 190,
+          }}>
+            <div style={{ padding: '10px 16px', borderBottom: '1px solid #e0e0e8' }}>
+              <p style={{ margin: 0, fontSize: 11, color: '#636271' }}>Sesión iniciada como</p>
+              <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: '#303036' }}>{session.nombre}</p>
+            </div>
+            {esAdmin && (
+              <button onClick={() => { setOpen(false); navigate('/admin') }} style={{
+                width: '100%', padding: '12px 16px', textAlign: 'left',
+                background: 'none', border: 'none', borderBottom: '1px solid #e0e0e8',
+                fontSize: 14, fontWeight: 500, color: '#303036', cursor: 'pointer',
+              }}>
+                ⚙️ Panel Admin
+              </button>
+            )}
+            <button onClick={() => { clearSession(); window.location.href = '/login' }} style={{
+              width: '100%', padding: '12px 16px', textAlign: 'left',
+              background: 'none', border: 'none',
+              fontSize: 14, fontWeight: 500, color: '#ef4444', cursor: 'pointer',
+            }}>
+              Cerrar sesión
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 export function PageHeader({ back, onBack, title, subtitle, action }) {
   return (
     <div className={styles.pageHeader}>
       {back && <button className={styles.backBtn} onClick={onBack}>← {back}</button>}
       <div className={styles.pageHeaderRow}>
-        <div>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <h1 className={styles.pageTitle}>{title}</h1>
           {subtitle && <p className={styles.pageSubtitle}>{subtitle}</p>}
         </div>
-        {action && <div>{action}</div>}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+          {action && <div>{action}</div>}
+          <HamburgerMenu />
+        </div>
       </div>
     </div>
   )

@@ -96,7 +96,12 @@ export function SolicitudWizard() {
 
   return (
     <div className={styles.page}>
-      <PageHeader title="Solicitud de vehículo" subtitle="Completá los datos del viaje" />
+      <PageHeader
+        title="Solicitud de vehículo"
+        subtitle="Completá los datos del viaje"
+        back={usuario.rol === 'jefe' ? 'Inicio' : undefined}
+        onBack={usuario.rol === 'jefe' ? () => navigate('/jefe/home') : undefined}
+      />
       <Stepper paso={paso} />
 
       <div className={styles.content}>
